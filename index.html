@@ -4,12 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCEFAM | Centro de Capacitación Especializada</title>
-<meta name="description" content="CCEFAM, Centro de Capacitación Especializada en Hermosillo, Sonora. Cursos con constancias DC-3, acreditación NOM-035 y consultoría organizacional, jurídica y financiera para impulsar a tu empresa.">
+<meta name="description" content="CCEFAM, Centro de Capacitación Especializada en Hermosillo, Sonora. Cursos con constancias DC-3, capacitación y orientación para apoyar el cumplimiento de la NOM-035, y consultoría organizacional, jurídica y financiera para impulsar a tu empresa.">
 <link rel="icon" href="images/logo-ccefam.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{
+  font-family:'Montserrat';
+  src:url('font/montserrat-latin.woff2') format('woff2');
+  font-weight:400 900;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
   --navy:#173247;
   --blue:#386582;
@@ -25,10 +29,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{overflow-x:hidden;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.2;color:var(--navy)}
+h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.2;color:var(--navy)}
 .container{width:min(1120px,92%);margin-inline:auto}
 section{padding:88px 0}
 .eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
@@ -43,12 +47,13 @@ section{padding:88px 0}
 .btn-primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:var(--shadow)}
 .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.diag-note{margin-top:14px;font-size:.92rem;color:var(--muted)}
 
 /* Header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
 header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shadow:0 2px 16px rgba(0,0,0,.2)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.55rem;letter-spacing:.1em;color:var(--gold);text-decoration:none}
+.logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.55rem;letter-spacing:.1em;color:var(--gold);text-decoration:none}
 .nav ul{display:flex;gap:24px;list-style:none;align-items:center}
 .nav a.link{color:#fff;text-decoration:none;font-size:.92rem;opacity:.92}
 .nav a.link:hover{opacity:1;color:var(--gold)}
@@ -65,8 +70,10 @@ header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shad
 .hero .eyebrow{color:var(--gold)}
 .hero h1{color:#fff;font-size:clamp(2.1rem,5.2vw,3.7rem);margin-bottom:18px;text-transform:none}
 .hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:1.25rem;font-weight:600;color:var(--gold);margin-bottom:14px}
 .hero p.lead{font-size:1.15rem;max-width:620px;opacity:.95;margin-bottom:30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero .diag-note{color:#fff;opacity:.85}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:.88rem;opacity:.92;list-style:none}
 .trust li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:8px}
 
@@ -79,18 +86,41 @@ header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shad
 .ci{width:46px;height:46px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
 .pillars small{display:block;color:var(--muted)}
 
-/* Accreditation */
-.accr{background:var(--blue-soft)}
-.accr-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:stretch;margin-top:44px}
-.accr-box{background:var(--gold);color:var(--navy);border-radius:var(--radius);padding:38px 34px;box-shadow:var(--shadow)}
-.accr-box h3{font-size:1.9rem;margin-bottom:16px;display:flex;align-items:center;gap:14px}
-.accr-box h3::before,.accr-box h3::after{content:"";height:2px;background:var(--navy);flex:1;opacity:.55}
-.accr-box p{font-size:1.12rem;font-weight:600;font-style:italic;line-height:1.55;margin-bottom:14px}
-.accr-side{display:flex;flex-direction:column;gap:22px;justify-content:center}
-.callout{border-left:4px solid var(--gold);border-right:4px solid var(--gold);padding:18px 24px;font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;color:var(--blue);line-height:1.3}
+/* Diagnóstico gratuito */
+.diag{background:#fff}
+.diag .section-lead{margin-bottom:26px}
+.diag .diag-note{margin-top:16px}
+
+/* NOM-035 */
+.nom35{background:linear-gradient(180deg,rgba(198,173,98,.14),rgba(198,173,98,.05))}
+.nom35 .section-lead{margin-inline:auto}
+.nom35-body{max-width:720px;margin:26px auto 0;font-size:1.05rem;text-align:center}
+.nom35-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:40px 0 28px}
+.trio-item{background:#fff;border:1px solid #efe6cd;border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow);text-align:center}
+.trio-item .icon{width:54px;height:54px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center;font-size:1.6rem;margin:0 auto 16px}
+.trio-item h3{font-size:1.1rem;margin-bottom:8px}
+.trio-item p{color:var(--muted);font-size:.93rem}
+.nom35-close{font-weight:600;color:var(--navy);font-size:1.12rem;margin-bottom:24px}
+.nom35-note{max-width:700px;margin:26px auto 0;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.8);border:1px solid #e8dfc2;border-radius:10px;padding:12px 16px}
+.nom35 .official{margin-top:36px;text-align:center}
 .official p{font-size:.92rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 .badges{display:flex;flex-wrap:wrap;gap:14px}
+.nom35 .badges{justify-content:center}
 .badges img{height:56px;width:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:44px}
+.tcard{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border-top:4px solid var(--gold);display:flex;flex-direction:column}
+.tcard-photo{aspect-ratio:4/3;overflow:hidden;background:var(--blue-2)}
+.tcard-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.tcard-ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#2b5069,#2b5069 14px,#305a76 14px,#305a76 28px);color:rgba(255,255,255,.85);padding:20px;font-size:.95rem}
+.tcard-ph b{display:block;font-size:2.2rem;color:#fff;margin-bottom:6px}
+.tcard-body{padding:26px 24px;display:flex;flex-direction:column;flex:1}
+.tcard-body h3{font-size:1.25rem;margin-bottom:4px}
+.tcard-role{color:var(--blue);font-weight:600;font-size:.92rem;margin-bottom:14px}
+.tcard-body p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.tcard-body p strong{color:var(--navy)}
+.tcard-links{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:6px}
 
 /* Training */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:44px}
@@ -101,10 +131,18 @@ header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shad
 .card p{color:var(--muted);font-size:.95rem;flex:1;margin-bottom:16px}
 .cta-link{font-weight:600;color:var(--blue);text-decoration:none;font-size:.95rem;margin-top:auto}
 .cta-link:hover{color:var(--navy);text-decoration:underline}
+.cat-topics{list-style:none;margin-bottom:18px;flex:1}
+.cat-topics li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid #eef1f3;color:var(--muted);font-size:.95rem}
+.cat-topics li:last-child{border-bottom:0}
+.cat-topics li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--gold);font-weight:700}
+.custom-block{margin-top:28px;background:var(--blue);color:#fff;border-radius:var(--radius);padding:34px 32px;text-align:center;box-shadow:var(--shadow)}
+.custom-block h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.custom-block p{opacity:.92;max-width:640px;margin:0 auto 22px}
+.custom-note{margin:18px 0 0;font-size:.88rem;opacity:.75}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
 .panel{background:var(--blue);color:#fff;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
 .panel.alt{background:#fff;color:var(--ink);border:2px solid var(--blue)}
-.panel h3{color:var(--gold);font-family:'Inter',sans-serif;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.panel h3{color:var(--gold);font-family:'Montserrat',sans-serif;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
 .panel.alt h3{color:var(--blue)}
 .panel ul{list-style:none;display:grid;gap:10px}
 .panel li{display:flex;gap:10px;align-items:flex-start}
@@ -124,6 +162,7 @@ header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shad
 .band{background:linear-gradient(135deg,var(--blue-2),var(--navy));color:#fff;text-align:center;padding:64px 0}
 .band h2{color:#fff;font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:10px}
 .band p{opacity:.9;margin-bottom:24px}
+.band .diag-note{color:#fff;opacity:.85;margin:16px 0 0}
 
 /* Expert */
 .expert{background:var(--navy);color:#fff}
@@ -188,6 +227,12 @@ header.scrolled{background:rgba(23,50,71,.97);backdrop-filter:blur(8px);box-shad
 .thumbs .ph-fallback b{font-size:.9rem;margin:0}
 .play-toggle{position:absolute;top:16px;right:16px;z-index:3;background:rgba(23,50,71,.78);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:.85rem;cursor:pointer;font-family:inherit}
 
+/* Testimonios (espacios reservados) */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px}
+.testi{background:#fff;border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);border-left:4px solid var(--gold)}
+.testi p{color:var(--muted);font-style:italic}
+.testi small{display:block;margin-top:12px;color:var(--navy);font-weight:600;font-style:normal}
+
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
 .contact-legend{font-size:1.3rem;margin-top:28px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
@@ -224,6 +269,11 @@ footer strong{color:#fff;letter-spacing:.1em}
 .foot-line.privacy strong{letter-spacing:0}
 .visits{margin-top:14px;font-size:.75rem;opacity:.55}
 
+/* Botón flotante de WhatsApp */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:.25s}
+.wa-float:hover{transform:scale(1.08);background:#1eb856}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
 /* Reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:.8s}
 .reveal.visible{opacity:1;transform:none}
@@ -234,7 +284,7 @@ footer strong{color:#fff;letter-spacing:.1em}
 }
 @media(max-width:900px){
   section{padding:64px 0}
-  .why-grid,.accr-grid,.panels,.expert-grid,.group-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .why-grid,.panels,.expert-grid,.group-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
   .panels{gap:20px}
   .photo-frame{max-width:340px;margin-inline:auto;margin-right:auto}
   .photo-frame::before{inset:12px 0 -12px 12px}
@@ -256,13 +306,11 @@ footer strong{color:#fff;letter-spacing:.1em}
   .hero-actions{flex-direction:column}
   .hero-actions .btn{width:100%}
   .hero p.lead{font-size:1.05rem}
-  .accr-box{padding:28px 22px}
-  .accr-box h3{font-size:1.6rem}
-  .callout{font-size:1.3rem;padding:14px 16px}
   .badges img{height:46px}
   .cards{grid-template-columns:1fr;gap:20px;margin-top:32px}
   .card{padding:26px 22px}
   .panel{padding:24px 22px}
+  .custom-block{padding:28px 20px}
   .expert-info h3{font-size:1.6rem}
   .expert-info .hero-actions .btn{width:100%}
   .slide .cap{padding:36px 16px 40px;font-size:.88rem}
@@ -275,6 +323,7 @@ footer strong{color:#fff;letter-spacing:.1em}
   .contact-list li{gap:12px}
   .btn{padding:14px 22px}
   input,textarea{font-size:16px}
+  .wa-float{right:14px;bottom:14px;width:56px;height:56px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -286,11 +335,11 @@ footer strong{color:#fff;letter-spacing:.1em}
     <a href="#inicio" class="logo" aria-label="CCEFAM, inicio">CCEFAM</a>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
     <ul id="menu">
-      <li><a class="link" href="#acreditacion">Acreditación</a></li>
-      <li><a class="link" href="#cursos">Capacitación</a></li>
-      <li><a class="link" href="#consultoria">Consultoría</a></li>
-      <li><a class="link" href="#perfil">Perfil</a></li>
-      <li><a class="link" href="#sesiones">Sesiones</a></li>
+      <li><a class="link" href="#diagnostico">Diagnóstico</a></li>
+      <li><a class="link" href="#nom035">NOM-035</a></li>
+      <li><a class="link" href="#equipo">Equipo</a></li>
+      <li><a class="link" href="#cursos">Cursos</a></li>
+      <li><a class="link" href="#experiencia">Experiencia</a></li>
       <li><a class="btn btn-primary" style="padding:10px 22px" href="#contacto">Contáctanos</a></li>
     </ul>
   </div>
@@ -303,17 +352,71 @@ footer strong{color:#fff;letter-spacing:.1em}
     <div class="hero-inner">
       <div class="hero-logo"><img src="images/logo-ccefam.png" alt="CCEFAM, Centro de Capacitación Especializada"></div>
       <span class="eyebrow">Centro de Capacitación Especializada</span>
-      <h1>El bienestar de tu equipo… <em>impulsa tu empresa</em></h1>
-      <p class="lead">En CCEFAM diseñamos programas de capacitación que impactan directamente en el desempeño, el ambiente laboral y los resultados de tu empresa.</p>
+      <h1>El crecimiento de tu empresa <em>puede empezar hoy.</em></h1>
+      <p class="hero-sub">Invertir en tu equipo es invertir en el futuro de tu empresa.</p>
+      <p class="lead">En CCEFAM desarrollamos programas de capacitación especializados que contribuyen a fortalecer el talento humano, mejorar la productividad y construir entornos laborales más eficientes y saludables.</p>
       <div class="hero-actions">
-        <a href="#contacto" class="btn btn-primary" data-msg="Me interesa agendar un diagnóstico sin costo para mi empresa.">Agenda tu diagnóstico sin costo →</a>
-        <a href="#capacitador" class="btn btn-ghost">Conoce al capacitador</a>
+        <a href="#contacto" class="btn btn-primary" data-msg="Me interesa solicitar el diagnóstico gratuito para mi empresa.">Solicita tu diagnóstico gratuito →</a>
+        <a href="#equipo" class="btn btn-ghost">Conoce a nuestros especialistas</a>
       </div>
+      <p class="diag-note">Sin costo y sin compromiso.</p>
       <ul class="trust">
         <li>Constancias DC-3</li>
         <li>Presencial, virtual o híbrido</li>
-        <li>Te ayudamos con tu acreditación NOM-035</li>
+        <li>Programas a tu medida</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO GRATUITO -->
+<section class="diag" id="diagnostico">
+  <div class="container center">
+    <span class="eyebrow">Diagnóstico gratuito</span>
+    <h2 class="section-title">¿Conoces las áreas de oportunidad de tu empresa?</h2>
+    <p class="section-lead">Identificar las fortalezas y áreas de mejora de tu equipo es el primer paso para impulsar su desarrollo. En CCEFAM te ofrecemos un diagnóstico gratuito para detectar necesidades de capacitación y proponerte soluciones a la medida.</p>
+    <a href="#contacto" class="btn btn-primary" data-msg="Me interesa solicitar el diagnóstico gratuito para mi empresa.">Solicita tu diagnóstico gratuito →</a>
+    <p class="diag-note">Sin costo y sin compromiso.</p>
+  </div>
+</section>
+
+<!-- NOM-035 -->
+<section class="nom35" id="nom035">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">NOM-035 · Prevención y cumplimiento</span>
+      <h2 class="section-title">NOM-035: ¿Tu empresa está preparada?</h2>
+      <p class="section-lead">El bienestar laboral también es una responsabilidad legal.</p>
+    </div>
+    <p class="nom35-body">La NOM-035-STPS-2018 establece obligaciones para identificar, analizar y prevenir los factores de riesgo psicosocial en los centros de trabajo. En CCEFAM te ofrecemos capacitación y orientación especializada para fortalecer la prevención, promover entornos organizacionales favorables y apoyar el cumplimiento de esta normativa.</p>
+    <div class="nom35-trio">
+      <div class="trio-item reveal">
+        <div class="icon">🛡️</div>
+        <h3>Prevención</h3>
+        <p>Identificar y prevenir los factores de riesgo psicosocial en tu centro de trabajo.</p>
+      </div>
+      <div class="trio-item reveal">
+        <div class="icon">⚖️</div>
+        <h3>Cumplimiento</h3>
+        <p>Capacitación y orientación para apoyar el cumplimiento de la NOM-035-STPS-2018.</p>
+      </div>
+      <div class="trio-item reveal">
+        <div class="icon">💛</div>
+        <h3>Bienestar laboral</h3>
+        <p>Entornos organizacionales favorables y saludables para tu equipo.</p>
+      </div>
+    </div>
+    <div class="center">
+      <p class="nom35-close">Prevenir riesgos laborales también es proteger el futuro de tu empresa.</p>
+      <a href="#contacto" class="btn btn-primary" data-msg="Me interesa conocer cómo CCEFAM puede ayudar a mi empresa con la NOM-035.">Conoce cómo podemos ayudarte →</a>
+      <p class="nom35-note">La capacitación de CCEFAM es formación y orientación; no es una certificación oficial ni garantiza por sí sola el cumplimiento integral de la norma.</p>
+      <div class="official">
+        <p>Instituciones de referencia</p>
+        <div class="badges">
+          <img src="images/logo-sep.png" alt="SEP, Secretaría de Educación Pública" data-label="SEP">
+          <img src="images/logo-stps.png" alt="STPS, Secretaría del Trabajo y Previsión Social" data-label="STPS">
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -335,30 +438,46 @@ footer strong{color:#fff;letter-spacing:.1em}
   </div>
 </section>
 
-<!-- ACREDITACIÓN -->
-<section class="accr" id="acreditacion">
+<!-- NUESTRO EQUIPO DE CAPACITADORES -->
+<section id="equipo">
   <div class="container">
     <div class="center">
-      <span class="eyebrow">NOM-035</span>
-      <h2 class="section-title">Convierte una obligación en una oportunidad</h2>
+      <span class="eyebrow">Nuestro equipo de capacitadores</span>
+      <h2 class="section-title">La experiencia detrás de cada capacitación.</h2>
+      <p class="section-lead">Contamos con un equipo multidisciplinario de especialistas cuya formación y trayectoria profesional respaldan nuestros programas de capacitación.</p>
+      <a href="#capacitador" class="btn btn-primary" style="margin-top:24px">Conoce a nuestros especialistas →</a>
     </div>
-    <div class="accr-grid">
-      <div class="accr-box reveal">
-        <h3>Acreditación</h3>
-        <p>Cumplir con la NOM-035 para proteger la salud mental y el bienestar de los trabajadores, es obligatorio y estratégico.</p>
-        <p>Convierte una obligación en una oportunidad para fortalecer tu empresa y reducir riesgos.</p>
-      </div>
-      <div class="accr-side reveal">
-        <div class="callout">Nosotros te ayudamos con tu acreditación.</div>
-        <div class="official">
-          <p>Todos nuestros cursos cuentan con reconocimiento oficial</p>
-          <div class="badges">
-            <img src="images/logo-sep.png" alt="SEP, Secretaría de Educación Pública" data-label="SEP">
-            <img src="images/logo-stps.png" alt="STPS, Secretaría del Trabajo y Previsión Social" data-label="STPS">
+    <div class="team-grid">
+      <article class="tcard reveal">
+        <div class="tcard-photo"><img src="images/guillermo-aguirre.jpg" alt="Guillermo Arturo Aguirre Mada" data-label="Foto de Guillermo Arturo Aguirre Mada"></div>
+        <div class="tcard-body">
+          <h3>Guillermo Arturo Aguirre Mada</h3>
+          <p class="tcard-role">Director y fundador de CCEFAM</p>
+          <p><strong>Formación:</strong> Lic. en Derecho, Lic. en Psicología, Maestría en Derecho Penal y Oral.</p>
+          <p><strong>Especialidades:</strong> Resolución de conflictos, estrategias de negociación y clima laboral.</p>
+          <p><strong>Experiencia:</strong> Juez de lo Familiar en Hermosillo, 10 años en el Poder Judicial.</p>
+          <div class="tcard-links">
+            <a href="#perfil" class="cta-link">Ver trayectoria completa →</a>
+            <a href="https://www.doctoralia.com.mx/perfil/guillermo-arturo-aguirre-mada#profile-pricing" target="_blank" rel="noopener noreferrer" class="cta-link">Perfil en Doctoralia →</a>
           </div>
         </div>
-        <a href="#contacto" class="btn btn-primary" style="align-self:flex-start" data-msg="Me interesa recibir asesoría para la acreditación NOM-035 de mi empresa.">Quiero mi acreditación →</a>
-      </div>
+      </article>
+      <article class="tcard reveal">
+        <div class="tcard-ph"><div><b>KW</b>Foto por confirmar</div></div>
+        <div class="tcard-body">
+          <h3>Karina Willis</h3>
+          <p class="tcard-role">Especialista de CCEFAM</p>
+          <p><strong>Perfil en preparación — foto y trayectoria por confirmar.</strong></p>
+          <p>Estamos preparando la información de esta especialista.</p>
+        </div>
+      </article>
+      <article class="tcard reveal">
+        <div class="tcard-ph"><div><b>＋</b>Más especialistas</div></div>
+        <div class="tcard-body">
+          <h3>Próximamente: más especialistas de CCEFAM</h3>
+          <p>Estamos preparando los perfiles de los demás especialistas de CCEFAM.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -367,36 +486,64 @@ footer strong{color:#fff;letter-spacing:.1em}
 <section id="cursos">
   <div class="container">
     <div class="center">
-      <span class="eyebrow">Capacitación</span>
-      <h2 class="section-title">Capacitación estratégica que genera resultados</h2>
-      <p class="section-lead">El bienestar de tu equipo impulsa los resultados de tu empresa.</p>
+      <span class="eyebrow">Nuestros cursos y capacitaciones</span>
+      <h2 class="section-title">Capacitación que transforma equipos.</h2>
+      <p class="section-lead">Mejores equipos. Procesos más eficientes. Empresas más fuertes.</p>
+      <p class="section-lead" style="margin-top:10px">Ofrecemos cursos y programas especializados para fortalecer las habilidades de tus colaboradores, mejorar el ambiente laboral y contribuir al desarrollo de tu empresa.</p>
     </div>
 
-    <div class="cards">
+    <div class="cards" id="categorias">
       <article class="card reveal">
-        <div class="icon">🧠</div>
-        <h3>Gestión emocional en el trabajo</h3>
-        <p>Inteligencia emocional y manejo del estrés laboral.</p>
-        <a href="#contacto" class="cta-link" data-curso="Gestión emocional en el trabajo">Solicitar este curso →</a>
+        <div class="icon">💛</div>
+        <h3>Bienestar emocional y salud mental</h3>
+        <ul class="cat-topics">
+          <li>Manejo del estrés</li>
+          <li>Inteligencia emocional</li>
+          <li>Prevención del burnout</li>
+          <li>Bienestar laboral</li>
+        </ul>
+        <a href="#contacto" class="cta-link" data-curso="Bienestar emocional y salud mental">Solicitar información →</a>
       </article>
       <article class="card reveal">
         <div class="icon">🌱</div>
-        <h3>Liderazgo positivo y cultura organizacional</h3>
-        <p>Equipos mejor dirigidos y una cultura que retiene talento.</p>
-        <a href="#contacto" class="cta-link" data-curso="Liderazgo positivo y cultura organizacional">Solicitar este curso →</a>
+        <h3>Liderazgo y desarrollo de equipos</h3>
+        <ul class="cat-topics">
+          <li>Liderazgo efectivo</li>
+          <li>Comunicación asertiva</li>
+          <li>Trabajo en equipo</li>
+          <li>Habilidades directivas</li>
+        </ul>
+        <a href="#contacto" class="cta-link" data-curso="Liderazgo y desarrollo de equipos">Solicitar información →</a>
       </article>
       <article class="card reveal">
         <div class="icon">🛡️</div>
-        <h3>Prevención del acoso y hostigamiento laboral</h3>
-        <p>Previene riesgos y protege a tu empresa y a tus colaboradores.</p>
-        <a href="#contacto" class="cta-link" data-curso="Prevención del acoso y hostigamiento laboral">Solicitar este curso →</a>
+        <h3>Prevención y cumplimiento normativo</h3>
+        <ul class="cat-topics">
+          <li>NOM-035-STPS-2018</li>
+          <li>Prevención del acoso laboral</li>
+          <li>Prevención de violencia en el trabajo</li>
+          <li>Factores de riesgo psicosocial</li>
+        </ul>
+        <a href="#contacto" class="cta-link" data-curso="Prevención y cumplimiento normativo">Solicitar información →</a>
       </article>
       <article class="card reveal">
         <div class="icon">💬</div>
-        <h3>Comunicación estratégica y resolución de conflictos</h3>
-        <p>Herramientas prácticas para comunicar mejor y resolver diferencias.</p>
-        <a href="#contacto" class="cta-link" data-curso="Comunicación estratégica y resolución de conflictos">Solicitar este curso →</a>
+        <h3>Resolución de conflictos</h3>
+        <ul class="cat-topics">
+          <li>Mediación</li>
+          <li>Negociación</li>
+          <li>Manejo de conflictos</li>
+          <li>Relaciones laborales</li>
+        </ul>
+        <a href="#contacto" class="cta-link" data-curso="Resolución de conflictos">Solicitar información →</a>
       </article>
+    </div>
+
+    <div class="custom-block reveal">
+      <h3>Capacitaciones a tu medida</h3>
+      <p>Cada empresa tiene sus propios objetivos y desafíos. Por eso, también desarrollamos programas personalizados, adaptados a las necesidades de tu equipo.</p>
+      <a href="#categorias" class="btn btn-primary">Explora nuestros cursos →</a>
+
     </div>
 
     <div class="panels">
@@ -457,15 +604,6 @@ footer strong{color:#fff;letter-spacing:.1em}
         <p>Te acompañamos en la toma de decisiones estratégicas para optimizar recursos, mejorar la salud financiera de tu empresa y asegurar su crecimiento sostenible.</p>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- BANDA CTA -->
-<section class="band">
-  <div class="container">
-    <h2>Agenda tu diagnóstico sin costo</h2>
-    <p>Cuéntanos qué necesita tu empresa y diseñamos el programa a tu medida.</p>
-    <a href="#contacto" class="btn btn-primary" data-msg="Me interesa agendar un diagnóstico sin costo para mi empresa.">Quiero mi diagnóstico →</a>
   </div>
 </section>
 
@@ -561,13 +699,14 @@ footer strong{color:#fff;letter-spacing:.1em}
   </div>
 </section>
 
-<!-- GALERÍA / CARRUSEL -->
-<section class="gallery" id="sesiones">
+<!-- EXPERIENCIA / GALERÍA -->
+<section class="gallery" id="experiencia">
   <div class="container">
     <div class="center">
-      <span class="eyebrow">Evidencia</span>
-      <h2 class="section-title">Nuestras sesiones en imágenes</h2>
-      <p class="section-lead">Un recorrido por las sesiones realizadas con equipos de trabajo.</p>
+      <span class="eyebrow">Nuestra experiencia</span>
+      <h2 class="section-title">Nuestra experiencia habla por nosotros.</h2>
+      <p class="section-lead">Cada capacitación representa una oportunidad para compartir conocimientos, fortalecer habilidades y contribuir al desarrollo de mejores entornos laborales.</p>
+      <p class="section-lead" style="margin-top:10px"><strong>Conoce nuestro trabajo.</strong></p>
     </div>
     <div class="gal-wrap">
       <div class="carousel" id="carousel" aria-roledescription="carrusel">
@@ -580,6 +719,30 @@ footer strong{color:#fff;letter-spacing:.1em}
       </div>
       <div class="thumbs" id="thumbs"></div>
     </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <p>Testimonio por agregar — envíanos un testimonio real de un participante o cliente.</p>
+        <small>Espacio reservado para un testimonio real</small>
+      </div>
+      <div class="testi reveal">
+        <p>Testimonio por agregar — envíanos un testimonio real de un participante o cliente.</p>
+        <small>Espacio reservado para un testimonio real</small>
+      </div>
+      <div class="testi reveal">
+        <p>Testimonio por agregar — envíanos un testimonio real de un participante o cliente.</p>
+        <small>Espacio reservado para un testimonio real</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDA DE CIERRE -->
+<section class="band">
+  <div class="container">
+    <h2>La capacitación no es un gasto, es una inversión en productividad.</h2>
+    <p>Descubre cómo podemos contribuir al crecimiento de tu empresa.</p>
+    <a href="#contacto" class="btn btn-primary" data-msg="Me interesa solicitar el diagnóstico gratuito para mi empresa.">Solicita tu diagnóstico gratuito →</a>
+    <p class="diag-note">Sin costo y sin compromiso.</p>
   </div>
 </section>
 
@@ -651,10 +814,14 @@ footer strong{color:#fff;letter-spacing:.1em}
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/526624287713" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
 <script>
 /* ================= CONFIGURACIÓN (edita estos datos) ================= */
 const CONFIG = {
-  email: "contacto@ccefam.com",       // ← PENDIENTE: correo real de CCEFAM
+  email: "contacto@ccefam.com",
   phone: "662 428 7713",              // teléfono que aparece en el brochure
   whatsapp: "526624287713",           // mismo número con lada de país, sin + ni espacios
   address: "Blvd. Juan Navarrete 248, Villa Satélite, Hermosillo, Sonora, México",
@@ -668,7 +835,9 @@ const SESSIONS = [
   { src: "images/sesion-01.jpg", caption: "Capacitación presencial: exposición del tema" },
   { src: "images/sesion-02.jpg", caption: "Taller grupal en sala de capacitación" },
   { src: "images/sesion-03.jpg", caption: "Trabajo en equipo durante la sesión" },
-  { src: "images/sesion-04.jpg", caption: "Conferencia ante auditorio" }
+  { src: "images/sesion-04.jpg", caption: "Conferencia ante auditorio" },
+  { src: "images/sesion-05.jpg", caption: "Asesoría en mesa de trabajo con el equipo" },
+  { src: "images/sesion-06.jpg", caption: "Trabajo en equipo durante la sesión" }
 ];
 /* ===================================================================== */
 
