@@ -14,6 +14,16 @@
   font-style:normal;
   font-display:swap;
 }
+/* Respaldo: la primera entrega de la fuente usaba la carpeta "fonts" (plural).
+   Si en tu proyecto quedó esa carpeta en vez de "font", esta segunda
+   declaración hace que la letra cargue igual. */
+@font-face{
+  font-family:'Montserrat';
+  src:url('fonts/montserrat-latin.woff2') format('woff2');
+  font-weight:400 900;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
   --navy:#173247;
   --blue:#386582;
@@ -340,6 +350,7 @@ footer strong{color:#fff;letter-spacing:.1em}
       <li><a class="link" href="#equipo">Equipo</a></li>
       <li><a class="link" href="#cursos">Cursos</a></li>
       <li><a class="link" href="#experiencia">Experiencia</a></li>
+      <li><a class="link" href="#contacto">Contacto</a></li>
       <li><a class="btn btn-primary" style="padding:10px 22px" href="#contacto">Contáctanos</a></li>
     </ul>
   </div>
@@ -543,7 +554,6 @@ footer strong{color:#fff;letter-spacing:.1em}
       <h3>Capacitaciones a tu medida</h3>
       <p>Cada empresa tiene sus propios objetivos y desafíos. Por eso, también desarrollamos programas personalizados, adaptados a las necesidades de tu equipo.</p>
       <a href="#categorias" class="btn btn-primary">Explora nuestros cursos →</a>
-
     </div>
 
     <div class="panels">
@@ -827,7 +837,8 @@ const CONFIG = {
   address: "Blvd. Juan Navarrete 248, Villa Satélite, Hermosillo, Sonora, México",
   autoplayMs: 4500,                   // tiempo entre fotos del carrusel
   counterNamespace: "ccefam-landing", // nombre único del contador de visitas
-  counterKey: "visitas"
+  counterKey: "visitas",
+  formEndpoint: "https://formspree.io/f/mvkrzjvg" // Formspree: envía el formulario directo a contacto@ccefam.com
 };
 
 /* Fotos de las sesiones: archivos en la carpeta /images */
@@ -950,7 +961,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('formMsg');
-form.addEventListener('submit',e=>{
+const btn = form.querySelector('button[type="submit"]');
+form.addEventListener('submit', async e=>{
   e.preventDefault();
   msg.className='msg';
   const d = Object.fromEntries(new FormData(form));
@@ -960,12 +972,35 @@ form.addEventListener('submit',e=>{
     msg.textContent = 'Por favor completa todos los campos con datos válidos (celular de 10 dígitos).';
     msg.classList.add('err'); return;
   }
-  const body = `Nombre: ${d.nombre}\nCorreo: ${d.correo}\nCelular: ${d.celular}\n\nComentario:\n${d.comentario}`;
-  const url = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Contacto desde la página CCEFAM – '+d.nombre)}&body=${encodeURIComponent(body)}`;
-  msg.textContent = '¡Gracias! Se abrirá tu aplicación de correo para enviar el mensaje a CCEFAM.';
-  msg.classList.add('ok');
-  window.location.href = url;
-  form.reset();
+  if(!CONFIG.formEndpoint){
+    msg.textContent = 'El formulario aún no está configurado. Por favor escríbenos por WhatsApp.';
+    msg.classList.add('err'); return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+  try{
+    const r = await fetch(CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre: d.nombre,
+        correo: d.correo,
+        celular: d.celular,
+        comentario: d.comentario,
+        _subject: 'Contacto desde la página CCEFAM – ' + d.nombre
+      })
+    });
+    if(!r.ok) throw 0;
+    msg.textContent = '¡Gracias! Tu mensaje ya se envió a CCEFAM. Te contactaremos pronto.';
+    msg.classList.add('ok');
+    form.reset();
+  }catch(err){
+    msg.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
+    msg.classList.add('err');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Enviar mensaje';
+  }
 });
 
 /* Contador de visitas discreto (cuenta una vez por sesión; si falla, se oculta) */
